@@ -1,0 +1,26 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Lista de Libros{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Libros</h2>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Título</th>
+      <th>Fecha de Publicación</th>
+      <th>Autor</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for libro in libros %}
+    <tr>
+      <td>{{ libro.titulo }}</td>
+      <td>{{ libro.fecha_publicacion|date:"d M Y" }}</td>
+      <td>{{ libro.autor.nombre }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

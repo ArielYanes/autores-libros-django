@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Lista de Autores{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Autores</h2>
+
+<table class="table table-bordered table-striped">
+  <thead class="table-dark">
+    <tr>
+      <th>Autor</th>
+      <th>Nacionalidad</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for autor in autores %}
+    <tr>
+      <td>{{ autor.nombre }}</td>
+      <td>{{ autor.nacionalidad }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
